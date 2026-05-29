@@ -1,0 +1,12 @@
+---
+globs: "backend/**/*.py"
+alwaysApply: false
+---
+# Python / FastAPI
+
+- **入口**：路由在 `backend/server.py`；根目录 `api_server.py` 仅作兼容启动（`python api_server.py` → `uvicorn` 仍用 `api_server:app`）。
+- **外部数据源**：财经请求经 `backend/lib/qq_finance_http`；超时/SSL 可引导用户配置 `FETCH_QQ_KLINE_NO_PROXY`（勿默认关闭证书校验）。
+- **新闻情感**：`backend/services/siliconflow_sentiment.enrich_news_payload`，需 `.env` 中 `SILICONFLOW_API_KEY`；无 Key 时用 `sentiment_skipped`，不要伪造情感结果。
+- **K 线与新闻标点**：`/api/kline` 合并 `news_events` 时注意 `news_with_sentiment` 与前端 `fetchKline` 参数一致，避免标点与列表颜色不一致。
+- **风险模块**：改 `backend/services/` 下 `risk_identification`、`risk_assessment`、`risk_response_export`、`ai_service` 时检查 `App.tsx` / `src/components/risk/` 面板仍匹配返回 JSON 形状。
+- 避免 **未请求**的新 pip 依赖；若必须新增，写明原因并更新 `requirements.txt`。

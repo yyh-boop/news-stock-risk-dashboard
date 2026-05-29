@@ -1,0 +1,39 @@
+/* 风险识别模块：保留少量与全局 banner / 调试区共用的样式，其余由 Tailwind 承担 */
+
+.risk-code-inline {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(51, 65, 85, 0.45);
+  font-size: 0.85em;
+  font-family: ui-monospace, monospace;
+  color: #7dd3fc;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #60a5fa;
+  cursor: pointer;
+  font-size: 0.88rem;
+  text-decoration: underline;
+}
+
+.link-button:hover {
+  color: #93c5fd;
+}
+
+.risk-preview-pre {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  background: rgba(15, 23, 42, 0.55);
+  font-size: 0.76rem;
+  font-family: ui-monospace, monospace;
+  color: #64748b;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

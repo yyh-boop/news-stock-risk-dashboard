@@ -1,0 +1,69 @@
+.risk-assessment-module {
+  margin-top: 8px;
+}
+
+.risk-assessment-intro {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+.risk-assessment-intro strong {
+  color: #cbd5e1;
+}
+
+.risk-assessment-hint {
+  margin-bottom: 12px;
+}
+
+.risk-assessment-hint code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(51, 65, 85, 0.45);
+  font-size: 0.85em;
+  font-family: ui-monospace, monospace;
+  color: #7dd3fc;
+}
+
+.btn-risk-assess {
+  margin-bottom: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background: #2563eb;
+  color: #f8fafc;
+  box-shadow: none;
+}
+
+.btn-risk-assess:hover:not(:disabled) {
+  background: #3b82f6;
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15);
+}
+
+.risk-assessment-meta {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.risk-assessment-meta code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(51, 65, 85, 0.45);
+  font-size: 0.9em;
+  font-family: ui-monospace, monospace;
+  color: #7dd3fc;
+}
+
+.risk-assessment-model {
+  font-family: ui-monospace, monospace;
+  color: #93c5fd;
+}
+
+.risk-assessment-err {
+  margin-bottom: 12px;
+}

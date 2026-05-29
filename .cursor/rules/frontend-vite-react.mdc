@@ -1,0 +1,13 @@
+---
+description: "负责 React 前端组件、类型定义及样式规范"
+globs: "src/**/*.{ts,tsx,css}"
+alwaysApply: false
+---
+# 前端（Vite + React + TS）
+
+- **API 前缀**：`/api`，由 `vite.config.ts` 代理到 `127.0.0.1:${KLINE_API_PORT}`；开发时必须先起后端。
+- **类型**：公共形状放在 `src/types.ts`；少用 `any`，与后端字段名保持一致。
+- **组件**：`src/components/dashboard/`（看板）、`risk/`（风险三模块）、`layout/`（导航）；沿用现有样式（Tailwind、`App.css`）；风险面板保持可读对比度与不破坏按需加载约定（见 `CompanyDashboard`、`App.tsx`）。
+- **图表**：K 线为 `echarts-for-react`，新闻标点配色与 `NewsPanel` 情感语义一致。
+- **构建**：收尾运行 **`npm run build`**。
+- UI 文案默认 **简体中文**。

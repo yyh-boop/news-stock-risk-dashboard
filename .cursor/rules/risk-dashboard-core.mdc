@@ -1,0 +1,13 @@
+---
+description: "全局协作流程、任务拆解模板与安全底线"
+globs: "*"
+alwaysApply: true
+---
+# 新闻-股价看板 · 核心协作
+
+- 开展非琐碎任务前：**阅读仓库根目录 `AGENTS.md`**（运行方式、模块划分、验收模板）。**首次上手**见 **`README.md`**（环境、启动、功能概览）。
+- 多角色隐喻：**Explorer → PM → Builder → Tester → Reporter**；小需求可并为「探索 → 实现 → `npm run build`」。
+- **禁止**：提交 `.env`、在代码中硬编码 API Key。
+- **前后端对齐**：改动接口时同步检查 `src/types.ts` 与 `backend/server.py`（根目录 `api_server.py` 为启动薄封装）。
+- 与用户交流：**简体中文**。
+- Python 环境与 **FastAPI**：须满足 `requirements.txt`（FastAPI≥0.136 与 Starlette 1.x 兼容）；启动用 `python api_server.py` 或 `python -m uvicorn …`。

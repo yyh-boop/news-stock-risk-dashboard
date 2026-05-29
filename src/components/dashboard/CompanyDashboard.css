@@ -1,0 +1,232 @@
+/* 公司看板：占满主栏垂直空间 */
+.dashboard-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* 公司看板顶部表单：在全局 controls 基础上再加一档间距 */
+.dashboard-root .dashboard-controls {
+  gap: 22px 34px;
+  row-gap: 18px;
+  margin-bottom: 8px;
+}
+
+.dashboard-root .dashboard-controls .field {
+  font-size: 0.93rem;
+}
+
+.dashboard-root .dashboard-controls .input {
+  min-width: 236px;
+  padding: 10px 14px;
+  font-size: 0.97rem;
+}
+
+.dashboard-root .dashboard-controls .input-narrow {
+  min-width: 134px;
+}
+
+.dashboard-root .dashboard-controls .btn {
+  font-size: 0.94rem;
+  padding: 10px 20px;
+}
+
+/* 2×2 正方形大块：在剩余视窗内取尽可能大的正方形区域 */
+.dashboard-hub-shell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(calc(100vh - 260px), 720px);
+  margin-top: 10px;
+  padding-bottom: 8px;
+}
+
+.dashboard-hub {
+  width: min(
+    100%,
+    calc(100vh - 260px),
+    max(520px, calc(100vw - 372px))
+  );
+  aspect-ratio: 1;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(12px, 2vw, 20px);
+  box-sizing: border-box;
+}
+
+.dashboard-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(16px, 3vw, 28px);
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  background: rgba(15, 23, 42, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 32px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  min-height: 0;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+}
+
+.dashboard-tile:hover:not(:disabled) {
+  border-color: rgba(96, 165, 250, 0.45);
+  background: linear-gradient(
+    165deg,
+    rgba(59, 130, 246, 0.14) 0%,
+    rgba(15, 23, 42, 0.65) 55%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(59, 130, 246, 0.12),
+    0 0 36px rgba(59, 130, 246, 0.12);
+  transform: translateY(-1px);
+}
+
+.dashboard-tile:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.dashboard-tile:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.dashboard-tile-title {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.06em;
+}
+
+.dashboard-tile-hint {
+  font-size: clamp(0.72rem, 1.5vw, 0.82rem);
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.45;
+  max-width: 18ch;
+}
+
+.dashboard-tile-loading {
+  font-size: 0.7rem;
+  font-family: ui-monospace, monospace;
+  color: #38bdf8;
+  letter-spacing: 0.08em;
+}
+
+/* 详情页：铺满右侧内容区 */
+.dashboard-detail-full {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  background: rgba(15, 23, 42, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.dashboard-detail-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.45);
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.dashboard-back-btn {
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(30, 58, 138, 0.25);
+  color: #93c5fd;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.dashboard-back-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.5);
+  color: #e0f2fe;
+}
+
+.dashboard-detail-heading {
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: #e2e8f0;
+  letter-spacing: 0.03em;
+}
+
+.dashboard-detail-loading {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-family: ui-monospace, monospace;
+  color: #38bdf8;
+}
+
+.dashboard-detail-body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  min-height: 280px;
+}
+
+.dashboard-detail-section {
+  margin: 0;
+}
+
+.dashboard-chart-inner {
+  padding: 12px;
+}
+
+.dashboard-detail-section .metrics-module {
+  margin-top: 0;
+}
+
+.dashboard-detail-section .news-module {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .dashboard-hub-shell {
+    min-height: auto;
+    align-items: stretch;
+  }
+
+  .dashboard-hub {
+    width: 100%;
+    aspect-ratio: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, minmax(120px, auto));
+  }
+
+  .dashboard-tile {
+    min-height: 120px;
+  }
+
+  .dashboard-detail-loading {
+    margin-left: 0;
+    width: 100%;
+  }
+}

@@ -1,0 +1,128 @@
+.risk-workflow-bar {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border: 1px solid rgba(51, 65, 85, 0.45);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.85) 0%,
+    rgba(30, 41, 59, 0.35) 100%
+  );
+}
+
+.risk-workflow-item-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.risk-workflow-connector {
+  flex: 0 0 18px;
+  height: 2px;
+  margin: 0 4px;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.35), rgba(59, 130, 246, 0.08));
+  border-radius: 1px;
+}
+
+.risk-workflow-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.risk-workflow-item:hover {
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.45);
+  border-color: rgba(51, 65, 85, 0.5);
+}
+
+.risk-workflow-item.is-active {
+  color: #f1f5f9;
+  border-color: rgba(59, 130, 246, 0.45);
+  background: rgba(59, 130, 246, 0.12);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.12);
+}
+
+.risk-workflow-item.is-done:not(.is-active) .risk-workflow-step {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+.risk-workflow-step {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(100, 116, 139, 0.45);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+}
+
+.risk-workflow-item.is-active .risk-workflow-step {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.25);
+  color: #93c5fd;
+}
+
+.risk-workflow-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.risk-workflow-label {
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+}
+
+.risk-workflow-desc {
+  font-size: 0.72rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.risk-workflow-item.is-active .risk-workflow-desc {
+  color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .risk-workflow-bar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .risk-workflow-item-wrap {
+    flex: none;
+    width: 100%;
+  }
+
+  .risk-workflow-connector {
+    display: none;
+  }
+}

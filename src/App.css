@@ -1,0 +1,311 @@
+.shell {
+  min-height: 100%;
+  margin: 0 auto;
+}
+
+.shell-app {
+  max-width: none;
+  padding: 0;
+}
+
+.app-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
+.app-sidebar {
+  flex: 0 0 296px;
+  width: 296px;
+  padding: 26px 22px 36px 18px;
+  border-right: 1px solid rgba(51, 65, 85, 0.45);
+  background: rgba(15, 23, 42, 0.55);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.02);
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  min-height: 100vh;
+}
+
+.sidebar-brand {
+  padding: 0 6px 22px 6px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.35);
+}
+
+.sidebar-title {
+  margin: 0;
+  font-size: 1.16rem;
+  line-height: 1.38;
+  letter-spacing: 0.06em;
+}
+
+.module-nav-item.is-active .module-nav-hint {
+  color: #64748b;
+}
+
+.sidebar-logo {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0052d9 0%, #00a870 100%);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 16px rgba(0, 82, 217, 0.35);
+}
+
+.sidebar-company {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-tagline {
+  margin: 6px 0 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #475569;
+  font-family: ui-monospace, monospace;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 24px 28px 40px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    flex: none;
+    position: relative;
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.45);
+    padding: 16px 14px 14px;
+  }
+
+  .sidebar-brand {
+    padding: 0 0 14px;
+    margin-bottom: 8px;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.35);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: #f1f5f9;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.input {
+  min-width: 228px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--terminal-border);
+  background: rgba(15, 23, 42, 0.55);
+  color: #f1f5f9;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+}
+
+.input-narrow {
+  min-width: 128px;
+}
+
+/* 科技风主按钮：深蓝 + 细边 */
+.btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background: #2563eb;
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: #3b82f6;
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link {
+  font-size: 0.9rem;
+  color: #60a5fa;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.link:hover {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+.banner {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--terminal-border);
+  font-size: 0.88rem;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.banner-err {
+  background: rgba(127, 29, 29, 0.2);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.hint-banner {
+  background: rgba(30, 58, 138, 0.12);
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #94a3b8;
+}
+
+.chart-card {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--terminal-border);
+  background: rgba(15, 23, 42, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.module-title {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: #f1f5f9;
+  letter-spacing: 0.02em;
+}
+
+.module-price {
+  margin-bottom: 8px;
+}
+
+.module-pane {
+  display: none;
+}
+
+.module-pane.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.placeholder-module-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.placeholder-module {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  background: rgba(15, 23, 42, 0.45);
+}
+
+/* 风控模块：蓝底白字（抵消关闭 Tailwind preflight 时系统默认按钮浅色背景） */
+.risk-primary-action-btn {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: linear-gradient(90deg, #2563eb 0%, #4338ca 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(165, 180, 252, 0.55) !important;
+}
+
+.risk-primary-action-btn:hover:not(:disabled) {
+  background: linear-gradient(90deg, #3b82f6 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+}
+
+.risk-primary-action-btn:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+
+.risk-panel-head-btn {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.risk-panel-head-btn:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+}
+
+.risk-panel-head-btn .risk-panel-count {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
